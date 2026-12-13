@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Ready?</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: black; color: white; height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; overflow: hidden; }
+  #main { display: block; }
+  h1 { font-size: 40px; margin-bottom: 30px; }
+  button { font-size: 22px; padding: 15px 40px; margin: 10px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+  #yesBtn { background: #00ff00; color: black; }
+  #noBtn { background: #ff0000; color: white; }
+
+  #jumpscare { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: black; justify-content: center; align-items: center; z-index: 999; }
+  #jumpscare img { width: 100vw; height: 100vh; object-fit: cover; animation: shake 0.1s infinite; }
+  @keyframes shake {
+    0% { transform: scale(1) translate(0,0); }
+    25% { transform: scale(1.1) translate(-10px, 10px); }
+    50% { transform: scale(1.1) translate(10px, -10px); }
+    75% { transform: scale(1.1) translate(-10px, -10px); }
+    100% { transform: scale(1) translate(0,0); }
+  }
+</style>
+</head>
+<body>
+
+<div id="main">
+  <h1>are you ready?</h1>
+  <button id="yesBtn" onclick="startScare()">YES</button>
+  <button id="noBtn" onclick="startScare()">NO</button>
+</div>
+
+<div id="jumpscare">
+  <!-- GANTI LINK GAMBAR INI PAKE GAMBAR SEREM PUNYA LU -->
+  <img src="https://i.imgur.com/3Z3Z3Z3.jpg" alt="BOO!">
+</div>
+
+<!-- GANTI LINK SUARA INI -->
+<audio id="scream" src="https://www.myinstants.com/media/sounds/scream.mp3"></audio>
+
+<script>
+function startScare() {
+  document.getElementById('main').style.display = 'none';
+  let scare = document.getElementById('jumpscare');
+  scare.style.display = 'flex';
+  
+  let audio = document.getElementById('scream');
+  audio.volume = 1.0;
+  audio.play();
+
+  // Jumpscare hilang setelah 3 detik
+  setTimeout(() => {
+    scare.style.display = 'none';
+    document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:40vh;'>GOTCHA 😂</h1>";
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
